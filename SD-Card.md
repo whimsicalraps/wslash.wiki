@@ -1,0 +1,11 @@
+As SD cards age they may need to be replaced (think guitar strings, saxophone reeds, or drum sticks), so in a few rare cases, your module's SD card may fail and the unit will not work as expected.
+
+## The SD Card?
+Yes! W/ stores 'tape' onto a micro SD card hidden inside the module. You can access it by removing W/ from your modular case. Look at the rear edge of the module where the power & i2c connectors are and you should see the black & red/purple edge of the SD card, immediately next to the 6pin i2c connector, sandwiched between the two circuit boards. Most modules use a 'push' action card holder, so you can *gently* push the card *into* the module, and then release and it should spring back toward you. If this doesn't work you can also just grab the card and pull it toward you with a fingernail. Or use a pair of needle nose pliers very carefully.
+
+**Note: we encourage care as you pop the card in and out. Hasty or frequent reseating may wear down the latching mechanism.**
+
+The particular card has been chosen to be ideal for W/'s purposes. We use a 4GB, Class 10, micro SD card. In testing we tried *a lot* of different cards, and found this to be the most reliable & fastest for our application. If you're going to replace the card yourself, we recommend a Class 10 card, and either 4GB or 8GB (note 8GB will not extend your tape time currently). 4GB cards tend to have faster access times. In particular we discourage using the more modern 'Ultra' or 'Extreme' speed cards- They *sound* like they'd be great, but W/ uses the SD card in a very non-traditonal way meaning these cards actually perform far worse than the older ones, and you'll likely have audio dropouts in your recorded files.
+
+## Formatting
+W/ does not have an 'operating system' or a 'file system', so in reality you can just drop a new card in and it should 'just work'. However! We image all of the factory cards with a FAT32 file-system. You can simply open your OS's disk utility application and format the card with a FAT32 filesystem.
