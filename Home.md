@@ -40,3 +40,27 @@ If you want to return to the default settings (and lose your preset), you can do
 * Hold *down* to clear the preset and load default settings
 * OR, press *up* to return without clearing
 * OR, tap the engine button again to toggle between load / save
+
+## Alternate ii address
+
+Each of the three Engines have their own dedicated `ii` address for digital communication. This means you can use multiple W/ modules on the same `ii` bus and communicate with them independently as long as they are in different engine.
+
+If you have 2 modules, you may find yourself wanting to control them independently while running the same Engine. To do so, you need to set the 'alternate address' for the second W/ module:
+
+* Turn off your modular case
+* Hold Play+Down
+* Turn on your case
+
+That's it! There's no visual confirmation, but you can simply send a command to know it's working as desired. For those who haven't used crow to talk to multiple copies of the same module, the syntax just adds an index after the module name. For example, if you set both modules to W/Syn engine, you could play the same note on both modules, but 2 octaves apart like so:
+```
+ii.wsyn[1].play_note( 0.0, 5.0 ) -- first device
+ii.wsyn[2].play_note( 2.0, 5.0 ) -- second device plays octave up
+```
+
+If you want to return to the normal `ii` address (say you've moved the module to a new case), you do the same startup gesture but holding Up instead of Down:
+
+* Turn off your case
+* Hold Play+Up
+* Turn on your case
+
+You can remember 'Up' as being similar to 'canceling' CV assignment or Engine selection - you're canceling 'alternate mode'. Conversely 'Down' is 'confirmation' in W/ speak.
