@@ -1,7 +1,7 @@
 Version 2.0 has been rebuilt from the ground up, taking into consideration the many issues, complaints and requests from the first version, while trying to maintain the elements most loved by the community of users.
 
 There are now three separate modalities for W/:
-- [W/Tape(https://github.com/whimsicalraps/wslash/wiki/Tape) - a simplified rendition of the original W/
+- [W/Tape](https://github.com/whimsicalraps/wslash/wiki/Tape) - a simplified rendition of the original W/
 - W/Del - a vari-speed delay/looper with modulation
 - W/Syn - a polyphonic 2-op FM synthesizer with 4 voices
 
