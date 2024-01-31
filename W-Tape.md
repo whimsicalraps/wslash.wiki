@@ -1,5 +1,3 @@
-## W/Tape
-
 W/Tape takes the original W/ firmware and strips it back to the essentials. It's designed to operate as a virtual tape deck with a long record time (~3 hours per tape), for capturing performances and sonic vignettes. Full vari-speed control, even while recording, allows histories to be manipulated in a performative style.
 
 The static 'cues' of v1 have been removed, instead opting for a simple live-looping style. This change has drastically simplified the user interface, and makes it far easier to know "what's going on" at a glance. (Some people really loved those cues, so we're planning on a 'vintage mode' which will emulate the cue system.)
