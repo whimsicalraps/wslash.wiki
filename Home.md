@@ -41,7 +41,7 @@ If you want to return to the default settings (and lose your preset), you can do
 * OR, press *up* to return without clearing
 * OR, tap the engine button again to toggle between load / save
 
-## Alternate ii address
+## Alternate ii Address
 
 Each of the three Engines have their own dedicated `ii` address for digital communication. This means you can use multiple W/ modules on the same `ii` bus and communicate with them independently as long as they are in different engine.
 
