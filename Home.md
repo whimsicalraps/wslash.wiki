@@ -7,7 +7,7 @@ There are now three separate modalities for W/:
 
 W/ will only run one of these at once, but you can switch at runtime. The settings are remembered across power cycles, and across mode changes.
 
-## Modes / Engines{#modes-engines}
+## Modes / Engines
 
 You can jump between the 3 engines by entering the 'launcher'
 * hold record + play + loop (in that order)
