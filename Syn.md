@@ -62,7 +62,7 @@ record
 loop
 * yellow+white: Trigger. Pings the LPG on the rising edge of the input. Works well with triggers from sequencers or LFOs. Will happily go into low audiorate territory which can be great with a really fast arpeggio controlling Pitch.
 
----
+## ii
 
 Full `ii` docs are to be added, but the `patch` function needs to be clarified (as  the second argument is an enum that is not listed elsewhere):
 
