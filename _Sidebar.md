@@ -2,6 +2,7 @@
 
 * [Modes / Engines](https://github.com/whimsicalraps/wslash/wiki#modes--engines)
 * [Alternate `ii` Address](https://github.com/whimsicalraps/wslash/wiki#alternate-ii-address)
+* [SD Card](https://github.com/whimsicalraps/wslash/wiki/SD-Card)
 
 # W/Tape
 
