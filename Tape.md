@@ -6,11 +6,11 @@ The tape is now a giant loop of audio. ~3 hours continuously rolling. There is n
 
 Recording is continuously variable between overdub & overwrite (from the front panel), so you can layer additively, or have the past gradually fade away with each pass.
 
-### Playback
+## Playback
 
 Playback is controlled with the 'play' button along with the toggle ('up' and 'down'). Playback can be in either direction, with varying speeds, and nudged around manually.
 
-#### Control
+### Control
 Toggle playback
 * play: start/stop playback state (maintains speed & direction)
 
@@ -30,15 +30,15 @@ Manual motion (playing)
 * up: momentarily push speed faster (up a perfect fifth)
 * down: momentarily pull speed slower (down a perfect fourth)
 
-#### Display
+### Display
 The white play light indicates forward playback, pulsing relative to the playback speed
 The yellow play light indicates reverse playback, pulsing relative to the playback speed
 
-### Recording
+## Recording
 
 Recording is a simple toggle on/off, though the 'style' of that recording can be modified. Do this by holding 'record' and either up(overwrite) or down(overdub). The yellow light above record will indicate the style chosen. As the brightness increases, the 'erase head' is more active, clearing more and more of past recordings. The erase level will also be shown above the toggle while 'record' is held.
 
-#### Control
+### Control
 Toggle recording
 * record: enable/disable recording mode
 * play: start/stop the recording
@@ -47,13 +47,13 @@ Set recording style
 * record+up(hold): stronger erase head. set to max for overwrite
 * record+down(hold): less erase. set to min for overdub
 
-#### Display
+### Display
 
 The white record light indicates whether record is engaged.
 The yellow record light indicates the amount to reduce previous recordings.
 
 
-### Looping
+## Looping
 
 Looping is similar to many loop pedals and is oriented toward live usage. There are three states to looping: empty, capturing, playing. Press loop to set the start point and again to set the end point, automatically engaging the loop (and disabling recording). You can retrigger a playing loop to the start with a quick tap of loop. Cancel an active loop (or a capturing loop) by holding loop.
 
@@ -61,7 +61,7 @@ Looping is independent of Recording, so if you want to live-loop input, you'll n
 
 Loops can be scaled by holding loop and flicking up/down to double/halve the length of the loop. When dividing the loop in half, W/Tape will zoom into the half that contains the current playhead. Zooming out to a bigger loop will always push out the loop end.
 
-#### Control
+### Control
 Loop is empty
 * loop: set the start point of a new loop -> *capturing*
 
@@ -81,12 +81,21 @@ Loop scaling
 
 *NB: when scaling, if you release the toggle before the loop button, the loop will retrigger when releasing loop. If you don't want to retrigger, release loop before releasing the toggle.*
 
-#### Display
+### Display
 *empty* both lights are off
 *capturing* the yellow light will pulsate
 *playing* the lights will fade yellow to white (or vice versa if playback reverses)
 
-### Levels
+## Clearing the Tape
+
+The audio tape from W/Tape can be completely erased via the launcher as well. Just 'clear the preset' with W/Tape selected (*record* button). There will be a momentary gap in sound, then you'll be returned to W/Tape with a totally clean slate for recording.
+
+* Enter launcher (hold *record* + *play* + *loop*)
+* Tap *record* 3 times quickly
+* The white *record* light will pulse rapidly
+* Hold the toggle *down* to clear the tape
+
+## Levels
 
 In addition to the live performance controls listed above there are additional parameters for configuring the tape machine. These are accessed by 'chording' two buttons and modifying via the toggle (which will display the current value):
 
@@ -94,7 +103,7 @@ In addition to the live performance controls listed above there are additional p
 * (loop+record) + (up/down): 'Echo Mode'. See next section.
 
 
-#### Echo Mode
+### Echo Mode
 
 In normal usage, it is customary to playback the tape after first erasing old material. This means that when 'overwriting' the tape, you won't hear any (unrelated) sounds previously recorded over the tape. Indeed that is the desired behaviour when 'recording over' unwanted material.
 
@@ -107,7 +116,7 @@ Note that in 'overdub' mode, this setting has no impact, as the erase head is ef
 When the recording-style is between 'overdub' and 'overwrite' modes, Echo Mode determines whether the *first* echo is at the erase-head level (normal mode), or full volume (echo mode).
 
 
-### CV
+## CV
 
 THIS and THAT can be freely assigned to any of 6 parameters by holding *record* while inserting the cable. Each input is assigned separately and have the same destination options. Choose the destination parameter by pressing the 3 buttons, then press down to confirm your choice. If you don't want to change the assignment, just flick the toggle up to return.
 
@@ -141,7 +150,7 @@ play+record
 * Input gain. Sets the gain level of the input signal before it enters the tape machine. Happens in parallel to *monitor* so they are independent of each other. Essentially a VCA right before the record head. When activated the 'default' level (0V) is zero gain, so attach a unipolar envelope to increase record level with CV, or a voltage offset to control the level directly.
 
 
-### ii
+## ii
 
 W/Tape has an extensive ii implementation, allowing for many extended techniques not possible (nor practicable) via the front panel.
 
