@@ -31,3 +31,4 @@
 * [Params](https://github.com/whimsicalraps/wslash/wiki/Syn#params)
 * [CV](https://github.com/whimsicalraps/wslash/wiki/Syn#cv)
 * [IN jack](https://github.com/whimsicalraps/wslash/wiki/Syn#in-jack)
+* [ii](https://github.com/whimsicalraps/wslash/wiki/Syn#ii)
