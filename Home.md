@@ -2,7 +2,7 @@ Version 2.0 has been rebuilt from the ground up, taking into consideration the m
 
 There are now three separate modalities for W/:
 - [W/Tape](https://github.com/whimsicalraps/wslash/wiki/Tape) - a simplified rendition of the original W/
-- W/Del - a vari-speed delay/looper with modulation
+- [W/Del](https://github.com/whimsicalraps/wslash/wiki/Del) - a vari-speed delay/looper with modulation
 - W/Syn - a polyphonic 2-op FM synthesizer with 4 voices
 
 W/ will only run one of these at once, but you can switch at runtime. The settings are remembered across power cycles, and across mode changes.
