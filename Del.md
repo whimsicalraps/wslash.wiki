@@ -134,6 +134,12 @@ The following serves as a summary of the core programming interface ii hosts can
 `mod_amount( amount )`
   Set the amount of delay line modulation to be applied.
 
+### getters
+
+**NONE**
+
+***
+
 <details><summary>DOCS TODO</summary>
 
 All the basics, but also 'pluck' for K-S style string synthesis.
