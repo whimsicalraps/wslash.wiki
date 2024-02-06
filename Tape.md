@@ -154,7 +154,7 @@ play+record
 
 W/Tape has an extensive ii implementation, allowing for many extended techniques not possible (nor practicable) via the front panel.
 
-This document serves as a summary of the core programming interface ii hosts can use to control W/Type. Each host may have different top-level implementation or formatting for these commands -- for example, Teletype uses `W/T.REC` to address the `record` setter. See each hosts' docs for more information and expected formatting.
+The following serves as a summary of the core programming interface ii hosts can use to control W/Type. Each host may have different top-level implementation or formatting for these commands -- for example, Teletype uses `W/T.REC` to address the `record` setter. See each hosts' docs for more information and expected formatting.
 
 ### setters
 
