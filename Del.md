@@ -51,7 +51,90 @@ play + record
 
 ## ii
 
-For now, see: `ii.wdel.help()`
+W/Del has an extensive ii implementation, allowing for many extended techniques not possible (nor practicable) via the front panel.
+
+The following serves as a summary of the core programming interface ii hosts can use to control W/Del. Each host may have different top-level implementation or formatting for these commands -- for example, Teletype uses `W/T.REC` to address the `record` setter. See each hosts' docs for more information and expected formatting.
+
+### setters
+
+`feedback( level )`  
+  Set amount of feedback from read head to write head.
+
+***
+
+`mix( fade )`  
+  Set fade from dry to delayed signal.
+  - `0` = dry signal
+  - `1` = wet signal
+
+***
+
+`filter( cutoff )`  
+  Set centre frequency of filter in feedback loop.
+
+***
+
+`freeze( is_active )`  
+  Deactivate record head to freeze the current buffer.
+  - `0` is _off_
+  - `1` is _on_
+
+***
+
+`time( seconds )`  
+  Set delay buffer length in seconds (measured by 1x rate).
+
+***
+
+`length( num, denominator )`  
+  Set buffer loop size as a fraction of buffer time.
+
+***
+
+`position( num, denominator )`  
+  Set loop location as a fraction of buffer time.
+
+***
+
+`cut( num, denominator )`
+  Jump to loop location as a fraction of buffer time.
+
+***
+
+`rate( multiplier )`  
+  Set direct multiplier of tape speed.
+
+***
+
+`freq( volts )`  
+  Set tape speed as a frequency style value, in terms of 1-volt-per-octave.
+
+***
+
+`clock()`  
+  Sends clock pulse for synchronization. No arguments.
+
+***
+
+`clock_ratio( mul, div )`
+  Set clock pulses per buffer time.
+
+***
+
+`pluck( volume )`
+  Pluck the delay line with noise at `volume`.
+
+***
+
+`mod_rate( rate )`
+  Set the multiplier for the modulation rate.
+
+***
+
+`mod_amount( amount )`
+  Set the amount of delay line modulation to be applied.
+
+<details><summary>DOCS TODO</summary>
 
 All the basics, but also 'pluck' for K-S style string synthesis.
 
@@ -60,3 +143,5 @@ Describe the different approaches for dealing with time/rate duality:
 - Time + Rate for fixed rythmic delays
 - Clock + Rate/Freq for synced things
 - Time(0) + Freq for K-S pitches
+
+</details>
