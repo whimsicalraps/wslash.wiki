@@ -64,11 +64,101 @@ loop
 
 ## ii
 
-Full `ii` docs are to be added, but the `patch` function needs to be clarified (as  the second argument is an enum that is not listed elsewhere):
+W/Syn has an extensive ii implementation, allowing for many extended techniques not possible (nor practicable) via the front panel.
 
-`ii.wsyn.patch(jack, routing)` or `W/S.PATCH jack routing`, where:
-* `jack` is either 1 or 2, referring to THIS or THAT respectively
-* `routing` is an integer from 1 to 10 selecting the destination for CV received at the jack
+The following serves as a summary of the core programming interface ii hosts can use to control W/Syn. Each host may have different top-level implementation or formatting for these commands -- for example, Teletype uses `W/S.VEL` to address the `velocity` setter. See each hosts' docs for more information and expected formatting.
+
+### setters
+
+`velocity( voice, velocity )`  
+  Strike the vactrol of <voice> at <velocity> (in volts).
+
+***
+
+`pitch( voice, pitch )`  
+  Set <voice> to <pitch> (in volts-per-octave).
+
+***
+
+`play_voice( voice, pitch, velocity )`  
+  Set <voice> to <pitch> (v8) and strike the vactrol at <velocity> (V).
+
+***
+
+`play_note( pitch, velocity )`  
+  Dynamically assign a voice, set to <pitch> (v8), strike with <velocity> (V).
+
+***
+
+`ar_mode( is_ar )`  
+  Set attack-release mode. In this mode, all notes are "plucked" and no "release" is required.
+  - `0` is _off_
+  - `1` is _on_
+
+***
+
+`curve( curve )`  
+  Set the cross-fade between different waveforms.
+  - `-5` is _square_
+  - `0` is _triangle_
+  - `5` is _sine_
+
+***
+
+`ramp( ramp )`  
+  Set the waveform symmetry. Affects FM tone.
+  - `-5` is _ramp-wave_
+  - `0` is _triangle_
+  - `5` is _sawtooth_
+
+***
+
+`fm_index( index )`  
+  Set the amount of FM modulation.
+  - `-5` is _negative_
+  - `0` is _minimum_
+  - `5` is _maximum_
+
+***
+
+`fm_env( amount )`  
+  Set the amount of vactrol envelope applied to FM index.
+  - `-5` is _minimum_
+  - `5` is _maximum_
+
+***
+
+`fm_ratio( num, denominator )`  
+  Set the ratio of the FM modulator to carrier as a ratio. Floating point values up to 20.0 supported.
+
+***
+
+`lpg_time( time )`  
+  Set the vactrol time constant.
+  - `-5` is _drones_
+  - `0` is _vtl5c3_
+  - `5` is _blits_
+
+***
+
+`lpg_symmetry( symmetry )`  
+  Set the vactrol attack-release ratio.
+  - `-5` is _fastest attack_
+  - `5` is _long swells_
+
+***
+
+`voices( count )`  
+  Set number of polyphonic voices to allocate.
+  - `0` is _unison_
+
+***
+
+`patch( jack, param )`  
+  Patch a hardware *jack* to a *param* destination.
+
+* `jack` is either `1` or `2`, referring to THIS or THAT respectively
+* `param` is an integer from `1` to `10` selecting the destination for CV received at the jack:
 ```
     1 = ramp
     2 = curve
@@ -82,3 +172,9 @@ Full `ii` docs are to be added, but the `patch` function needs to be clarified (
     10 = fm_ratio (denominator)
 ```
 This functionality is primarily designed for automating synth 'presets' where you want to map continuous signals into different destinations.
+
+### getters
+
+```lua
+get('fm_ratio') -> ratio
+```
