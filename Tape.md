@@ -154,27 +154,109 @@ play+record
 
 W/Tape has an extensive ii implementation, allowing for many extended techniques not possible (nor practicable) via the front panel.
 
-```lua
---- crow style ii interface
--- setters
-record( is_recording ) -- set state of recording
-play( is_playing ) -- set state of playback
-reverse() -- reverse tape direction
-speed( rate/num, (optional)denominator ) -- tape rate as a float, or fraction
-freq( v8 ) -- set rate in terms of 1-volt-per-octave, where freq(0) == speed(1)
-erase_strength( level ) -- when recording, sets the gain of old material. 0==overwrite
-monitor_level( gain ) -- set the gain of the 'dry' path direct from IN to OUT
-rec_level( gain ) -- set the gain of IN before sending to the tapedeck
-echo_mode( active ) -- set to 1 for 'destructive looping' effects
-loop_start() -- start a loop at the current tape location
-loop_end() -- set the end point of the loop at the current tape location
-loop_active( is_active ) -- activate the loop (can recover old loops)
-loop_scale( scale ) -- multiply or divide loop size by scale. send 0 to reset.
-loop_next( direction ) -- move loop brace forward/backward to adjacent tape. 0 jumps to start of the current section (ie retriggers)
-timestamp( seconds ) -- move tape playback to an absolute location in seconds
-seek( seconds ) -- move tape playback by seconds relative to the current location
+See each platform's implementation docs for more information and expected formatting.
 
--- getters
+### setters
+
+`record( is_recording )`  
+  Set recording state.
+  - `1` is _on_
+  - `0` is _off_
+
+***
+
+`play( is_playing )`  
+  Set playback state.
+  - `1` plays forward at 1x speed
+  - `0` stops playback
+  - `-1` plays backwards at 1x speed
+
+***
+
+`reverse()`  
+  Reverse tape direction. No arguments.
+
+***
+
+`speed( rate/num, (optional)denominator )`  
+  Set speed as a rate, or ratio. Negative values are reverse
+
+***
+
+`freq( v/8 )`  
+  Set speed as a frequency style value, in terms of 1-volt-per-octave. Maintains reverse state.
+  - `0` is equivalent to `speed(1)`
+
+***
+
+`erase_strength( level )`  
+  Strength of erase head when recording. Think the opposite of feedback.
+  - `0` is overdub
+  - `1` is overwrite
+
+***
+
+`monitor_level( gain )`  
+  Set the gain of the 'dry' path direct from IN to OUT.
+
+***
+
+`rec_level( gain )`  
+  Set the gain of IN material recorded to tape.
+
+***
+
+`echo_mode( active )`  
+  Sets 'destructive looping' effects.
+  - `1` plays back before erasing
+  - `0` (default) erases first
+
+***
+
+`loop_start()`  
+  Set the current tape location as the beginning of a loop.
+
+***
+
+`loop_end()`  
+  Set the current tape location as the loop end, and jump to start.
+
+***
+
+`loop_active( is_active )`  
+  Set the state of looping. Deactivating does not erase loop start/end -- can recover old loops.
+  - `1` activates looping
+  - `0` deactivates looping
+
+***
+
+`loop_scale( scale )`
+  Multiply or divide loop size by scale.
+  - positive values: multiply loop size by value
+  - negative values: divide loop size by value
+  - `0` resets loop size to original window
+
+***
+
+`loop_next( direction )`
+  Move loop brace forward/backward by length of loop.
+  - positive values: move forward
+  - negative values: move backward
+  - `0` jumps to start of the current loop (eg. retriggers)
+
+***
+
+`timestamp( seconds )`
+  Move tape playback to an absolute location (in seconds).
+
+***
+
+`seek( seconds )`
+  Move tape playback (by seconds) relative to the current location.
+
+### getters
+
+```lua
 get('record') -> is_recording
 get('play') -> is_playing
 get('speed') -> rate
@@ -190,7 +272,7 @@ get('loop_scale') -> scale
 get('timestamp') -> timestamp in S
 ```
 
-Using a combination of local storage and the `timestamp` commands, your script can replicate the behaviour of the cue system.
+Using a combination of local storage and the `timestamp` commands, your script can replicate the behavior of the cue system.
 
 `loop_scale` and `loop_next` can be used for dynamic rhythmic looping with nested slicing & playback of the tape.
 
