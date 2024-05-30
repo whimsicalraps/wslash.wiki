@@ -240,9 +240,9 @@ The following serves as a summary of the core programming interface ii hosts can
 
 `loop_next( direction )`
   Move loop brace forward/backward by length of loop.
-  - positive values: move forward
-  - negative values: move backward
-  - `0` jumps to start of the current loop (eg. retriggers)
+  - positive values: move forward by one length
+  - negative values: move backward by one length
+  - `0` jumps to start of the current loop (eg. re-triggers)
 
 ***
 
